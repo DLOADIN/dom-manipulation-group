@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./JS/index.js"></script>
+    <link rel="stylesheet" href="./CSS/styles.css">
+    <title>InsightFlow Employee Dashboard</title> 
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>InsightFlow Employee Dashboard</h1>
+            <p>Manage your team's performance and information</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div id="dashboard">
+            <!-- Search and Filter Controls -->
+            <div id="controls">
+                <div class="search-section">
+                    <label for="search">Search Employees:</label>
+                    <input type="text" id="search" placeholder="Search by name..." />
+                </div>
+                
+                <div class="filter-section">
+                    <label for="role-filter">Filter by Role:</label>
+                    <select id="role-filter">
+                        <option value="All">All Roles</option>
+                    </select>
+                </div>
+                
+                <div class="action-section">
+                    <button id="add-employee-btn" class="btn btn-primary">+ Add Employee</button>
+                </div>
+            </div>
+
+            <!-- Summary Statistics -->
+            <div id="summary">
+                <h3>Team Summary</h3>
+                <div class="summary-stats">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Employees:</span>
+                        <span class="stat-value" id="total-employees">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Average Score:</span>
+                        <span class="stat-value" id="average-score">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Top Performer:</span>
+                        <span class="stat-value" id="top-performer">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Table -->
+            <div id="table-container">
+                <h3>Employee Directory</h3>
+                <div id="table-wrapper">
+                    <!-- Table will be dynamically generated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Adding/Editing Employees -->
+        <div id="employee-modal" class="modal">
+            <div class="modal-content">
+                <h3 id="modal-title">Add Employee</h3>
+                <div id="error-message" class="error"></div>
+                
+                <form id="employee-form">
+                    <div class="form-group">
+                        <label for="employee-name">Name:</label>
+                        <input type="text" id="employee-name" placeholder="Enter employee name" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="employee-role">Role:</label>
+                        <input type="text" id="employee-role" placeholder="Enter role (e.g., Developer)" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="employee-score">Performance Score (0-100):</label>
+                        <input type="number" id="employee-score" min="0" max="100" placeholder="Enter score" required />
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="submit" id="save-employee" class="btn btn-success">Save</button>
+                        <button type="button" id="cancel-employee" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 InsightFlow. Employee Dashboard by Team ALU-BSE</p>
+            <p>Developed by: Samuel Dushimana, Manzi David, Paul Rwagasana, Ojay Ojotule, Mucyo Ivan</p>
+        </div>
+    </footer>
+</body>
+</html>
